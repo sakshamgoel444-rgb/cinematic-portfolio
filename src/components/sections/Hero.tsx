@@ -3,9 +3,11 @@
 import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
+const basePath = process.env.NODE_ENV === "production" ? "/cinematic-portfolio" : "";
+
 const frameCount = 120;
 const currentFrame = (index: number) =>
-  `/sequence/ezgif-frame-${index.toString().padStart(3, "0")}.jpg`;
+  `${basePath}/sequence/ezgif-frame-${index.toString().padStart(3, "0")}.jpg`;
 
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
