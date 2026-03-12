@@ -41,7 +41,7 @@ export function SkillsMatrix({ skillsData }: { skillsData: SkillCategory[] }) {
               </h3>
               
               <div className="relative z-10 flex flex-wrap gap-3">
-                {cat.skills.map((skill, j) => (
+                {cat.skills.map((skill) => (
                   <motion.span
                     key={skill}
                     whileHover={{ scale: 1.05, y: -2 }}

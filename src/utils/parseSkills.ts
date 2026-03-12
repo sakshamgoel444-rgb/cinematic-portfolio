@@ -8,10 +8,12 @@ export interface SkillCategory {
 
 export function getSkills(): SkillCategory[] {
   try {
-    const skillsFilePath = path.join(process.cwd(), 'src/content/skills.md');
-    const fileContent = fs.readFileSync(skillsFilePath, 'utf8');
+    // Read skills.md from src/content directory
+    const skillsPath = path.join(process.cwd(), 'src', 'content', 'skills.md');
+    const fileContents = fs.readFileSync(skillsPath, 'utf8');
 
-    const lines = fileContent.split('\n');
+    // Convert markdown to simplified tokens
+    const lines = fileContents.split('\n');
     const categories: SkillCategory[] = [];
     let currentCategory: SkillCategory | null = null;
 
